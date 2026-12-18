@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ai-report",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-report-db",
+      "database_id": "ef5813b7-8917-4aed-b2ca-028a2753e43c",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "DEEPSEEK_MODEL": "deepseek-chat",
+    "MAX_WEB_SUBMISSIONS_PER_DAY": "30"
+  },
+  "routes": [
+    {
+      "pattern": "airesearch.diandianxin.cn",
+      "custom_domain": true
+    },
+    {
+      "pattern": "ai.diandianxin.cn",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
